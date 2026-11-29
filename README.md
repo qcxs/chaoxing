@@ -1,10 +1,30 @@
 # 超星学习通修改教程
 
-> 使用 MT 管理器修改超星学习通 6.7.2 版本的教程。涵盖脱壳修复、备份与恢复、功能修改、JS 注入等流程。
+[![GitHub stars](https://img.shields.io/github/stars/qcxs/chaoxing?style=social)](https://github.com/qcxs/chaoxing/stargazers)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/qcxs/chaoxing/blob/master/LICENSE)
+[![Docs](https://img.shields.io/badge/docs-qcxs.github.io%2Fchaoxing-3eaf7c)](https://qcxs.github.io/chaoxing/)
+
+> 修改超星学习通 6.7.2 ~ 7.0.6 版本的教程。涵盖脱壳重打包、备份与恢复、功能修改、JS 注入等流程；重打包部分已脚本化，可直接复现。
+
+**官方地址**
+
+- 仓库：<https://github.com/qcxs/chaoxing>
+- 文档：<https://qcxs.github.io/chaoxing/>
+
+本项目只有这一个官方仓库。其他 fork、镜像、转载站点可能不是最新版本，issue 与更新请以官方仓库为准。
 
 ## 引言
 
-此仓库详细记录了使用 [MT 管理器](https://mt2.cn/) 修改超星 [学习通](https://app.chaoxing.com/) 6.7.2 版本的具体流程。在此之前，全网中只找到**可以拖动进度条**的 4.3.4 版本和少量相关教程，可见相关资源匮乏。
+此仓库详细记录了修改超星 [学习通](https://app.chaoxing.com/) 的具体流程。在此之前，全网中只找到**可以拖动进度条**的 4.3.4 版本和少量相关教程，可见相关资源匮乏。
+
+当前验证到 7.0.6：脱壳需在设备上完成，之后的重打包与修复可用 `tools/repack/` 一键完成，详见 [脱壳修复](https://qcxs.github.io/chaoxing/guide/unpack-repair)。
+
+## 目录
+
+- `docs/` — VitePress 文档站源码
+- `tools/repack/` — 重打包脚本（Manifest 修补、打包、壳退出扫描）
+- `app.js` — 注入用 JS
+
 ## 使用教程
 
 请访问 [https://qcxs.github.io/chaoxing/](https://qcxs.github.io/chaoxing/) 阅读完整文档。

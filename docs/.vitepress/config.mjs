@@ -1,11 +1,20 @@
 import { defineConfig } from 'vitepress'
 
+// 官方站点与仓库地址：全站硬编码，避免 fork / 镜像站点在搜索里被误认为官方
+const SITE_URL = 'https://qcxs.github.io/chaoxing/'
+const REPO_URL = 'https://github.com/qcxs/chaoxing'
+const SITE_NAME = '超星学习通修改教程'
+const SITE_DESC = '超星学习通 6.7.2 ~ 7.0.6 修改教程：脱壳重打包、去除广告与更新、网页调试、App JS 注入，附可复现脚本与 AI 参考。'
+
 export default defineConfig({
-    title: '超星学习通修改教程',
-    description: '使用MT管理器修改超星学习通的详细教程',
+    title: SITE_NAME,
+    description: SITE_DESC,
     lang: 'zh-CN',
     base: '/chaoxing/',
     lastUpdated: true,
+    sitemap: {
+        hostname: SITE_URL
+    },
 
     themeConfig: {
         logo: false,
@@ -15,6 +24,7 @@ export default defineConfig({
             { text: '备份与恢复', link: '/backup-restore' },
             { text: '修改教程', link: '/guide/unpack-repair' },
             { text: 'App JS', link: '/app-js-guide' },
+            { text: '脚本', link: '/tools' },
         ],
 
         sidebar: [
@@ -27,14 +37,22 @@ export default defineConfig({
                 text: '修改教程',
                 collapsed: false,
                 items: [
-                    { text: '脱壳修复', link: '/guide/unpack-repair' },
+                    {
+                        text: '脱壳修复',
+                        collapsed: false,
+                        items: [
+                            { text: '重打包修复（6.7.4 / 7.0.6）', link: '/guide/unpack-repair' },
+                            { text: '手动流程（6.7.2 存档）', link: '/guide/unpack-repair-manual' },
+                            { text: 'AI 参考（机器可读）', link: '/ai/repack' }
+                        ]
+                    },
                     { text: '章节视频快进、倍速', link: '/guide/video-speedup' },
                     {
                         text: '多端登录',
                         collapsed: true,
                         items: [
                             { text: '不理会下线', link: '/guide/ignore-kickoff' },
-                            { text: '阻止挤别人下线', link: '/guide/prevent-kick-others' }
+                            { text: '不挤别人下线（代价：私聊）', link: '/guide/prevent-kick-others' }
                         ]
                     },
                     { text: '考试脱控', link: '/guide/exam-control' },
@@ -55,6 +73,14 @@ export default defineConfig({
             {
                 text: 'App JS 使用教程',
                 link: '/app-js-guide'
+            },
+            {
+                text: '脚本与工具',
+                link: '/tools'
+            },
+            {
+                text: '写在最后',
+                link: '/closing'
             }
         ],
 
@@ -69,7 +95,7 @@ export default defineConfig({
         ],
 
         footer: {
-            message: '仅供学习参考，请勿用于违法用途',
+            message: '仅供学习参考，请勿用于违法用途 · 官方仓库：<a href="https://github.com/qcxs/chaoxing" rel="noopener">qcxs/chaoxing</a>',
             copyright: 'MIT License'
         },
 
@@ -85,6 +111,39 @@ export default defineConfig({
     },
 
     head: [
-        ['meta', { name: 'theme-color', content: '#3eaf7c' }]
-    ]
+        ['meta', { name: 'theme-color', content: '#3eaf7c' }],
+        ['meta', { name: 'author', content: 'qcxs' }],
+        ['meta', {
+            name: 'keywords',
+            content: '学习通,超星学习通,学习通修改,学习通脱壳,学习通重打包,学习通去广告,APK修改,网页调试,app.js,逆向教程'
+        }],
+        ['meta', { property: 'og:site_name', content: SITE_NAME }],
+        ['meta', { property: 'og:type', content: 'website' }],
+        ['script', { type: 'application/ld+json' }, JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: SITE_NAME,
+            description: SITE_DESC,
+            url: SITE_URL,
+            inLanguage: 'zh-CN',
+            author: { '@type': 'Person', name: 'qcxs', url: REPO_URL },
+            sameAs: [REPO_URL]
+        })]
+    ],
+
+    transformHead({ pageData }) {
+        const rel = pageData.relativePath
+            .replace(/index\.md$/, '')
+            .replace(/\.md$/, '.html')
+        const url = new URL(rel, SITE_URL).href
+        const desc = pageData.frontmatter.description || SITE_DESC
+        return [
+            ['link', { rel: 'canonical', href: url }],
+            ['meta', { property: 'og:url', content: url }],
+            ['meta', { property: 'og:title', content: pageData.title || SITE_NAME }],
+            ['meta', { property: 'og:description', content: desc }],
+            ['meta', { property: 'og:locale', content: 'zh_CN' }]
+        ]
+    }
+
 })

@@ -37,7 +37,7 @@ jobs:
         run: npm install
 
       - name: Build VitePress site
-        run: npm run build
+        run: npm run docs:build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

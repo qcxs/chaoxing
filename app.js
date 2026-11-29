@@ -72,6 +72,35 @@ class ToolClass {
 
     }
 
+    /**
+     * 规范化题型文案
+     * 兼容中英文括号、逗号/顿号分隔以及附带分值，例如：
+     * “(单选题, 1分)”“（多选题，2分）”“[判断题]”“单选题 1分”“1. 单选题”
+     * 统一返回“单选题 / 多选题 / 判断题”，无法识别时返回“未知题型”
+     */
+    static normalizeQuestionType(raw) {
+        if (!raw) return '未知题型';
+        let text = String(raw).replace(/\s+/g, ' ').trim();
+
+        // 去掉独立的分值括号，如“（1分）”“(共2分)”
+        text = text.replace(/[（(【\[]\s*(?:共|约)?\s*\d+(?:\.\d+)?\s*分\s*[）)】\]]/g, ' ');
+        // 去掉尾部“，1分）”“ 2分”这类分值
+        text = text.replace(/[,，、;；\s]*\d+(?:\.\d+)?\s*分\s*[）)】\]]?\s*$/, '');
+        // 去掉最外层括号
+        text = text.replace(/^[\s（(\[【]+/, '').replace(/[\s）)\]】]+$/, '');
+        // 去掉题号前缀
+        text = text.replace(/^\d+\s*[.、]\s*/, '');
+        // 只取第一个分隔符前的部分
+        text = text.split(/[,，、;；\s]+/)[0].trim();
+        // 去掉残留的“(1分”
+        text = text.replace(/[（(]?\s*\d+(?:\.\d+)?\s*分\s*[）)]?$/, '').trim();
+
+        if (text.includes('单选') || text.includes('单项')) return '单选题';
+        if (text.includes('多选') || text.includes('多项')) return '多选题';
+        if (text.includes('判断') || text.includes('是非')) return '判断题';
+        return text || '未知题型';
+    }
+
     static copy(text) {
         // 创建临时文本框
         const textarea = document.createElement('textarea');
@@ -654,7 +683,7 @@ class InClassExerciseProcessor {
             ? '.answer-title .gray'
             : '.quiz-title .gray';
         const typeElem = container.querySelector(typeSelector);
-        return typeElem ? typeElem.textContent.replace(/\[|\]/g, '').trim() : '未知题型';
+        return typeElem ? ToolClass.normalizeQuestionType(typeElem.textContent) : '未知题型';
     }
 
     /**
@@ -904,10 +933,17 @@ class HomeworkProcessor {
         }
 
         // 2. 遍历容器解析题目
+        const skippedTypeSamples = [];
         Array.from(questionContainers).forEach((container, index) => {
             // 提取题型并过滤非目标题型
             const questionType = this._getQuestionType(container, isAnswering);
-            if (!['单选题', '多选题', '判断题'].includes(questionType)) return;
+            if (!['单选题', '多选题', '判断题'].includes(questionType)) {
+                if (skippedTypeSamples.length < 5) {
+                    const rawType = (this._getRawQuestionType(container, isAnswering) || '').trim();
+                    skippedTypeSamples.push(rawType || '空');
+                }
+                return;
+            }
 
             // 提取题目唯一ID（页面原生ID）
             const questionId = container.id || `homework_question_${index + 1}_${questionType}`;
@@ -933,6 +969,11 @@ class HomeworkProcessor {
 
             this.homeworkData.push(question);
         });
+
+        if (this.homeworkData.length === 0) {
+            console.warn('[作业解析] 未识别到单选题/多选题/判断题：容器 %d 个，题型样例：%s',
+                questionContainers.length, skippedTypeSamples.join(' | ') || '无');
+        }
 
         return this.homeworkData;
     }
@@ -998,7 +1039,10 @@ class HomeworkProcessor {
         });
 
         // 7. 校验匹配结果
-        if (answerIndex < answerList.length) {
+        if (answerIndex === 0) {
+            console.warn('[答案导入] 没有任何答案匹配成功，请检查答案顺序与题目题型是否一致');
+            ToolClass.showTip('没有答案匹配成功');
+        } else if (answerIndex < answerList.length) {
             console.warn(`尚有${answerList.length - answerIndex}个答案未匹配`);
         } else {
             console.log(`已完成所有${answerIndex}个答案的匹配`);
@@ -1048,6 +1092,7 @@ class HomeworkProcessor {
             }
 
             // 4. 遍历恢复答案
+            let matchedCount = 0;
             Array.from(questionContainers).forEach(container => {
                 const questionType = this._getQuestionType(container, isAnswering);
                 const questionId = container.id || '';
@@ -1062,10 +1107,17 @@ class HomeworkProcessor {
 
                 if (targetValues.length > 0) {
                     this._restoreAnswerByValues(container, questionType, targetValues);
+                    matchedCount++;
                 }
             });
 
-            console.log('答案恢复完成');
+            if (matchedCount === 0) {
+                console.warn('[答案导入] 没有题目匹配成功：页面容器 %d 个，导入数据 %d 条，请检查 questionId 与题型是否一致',
+                    questionContainers.length, importedData.length);
+                ToolClass.showTip('没有题目匹配成功，请检查导入数据');
+            } else {
+                console.log('答案恢复完成：匹配 %d 题（导入数据 %d 条）', matchedCount, importedData.length);
+            }
         } catch (e) {
             console.error('导入失败：', e);
         }
@@ -1078,14 +1130,20 @@ class HomeworkProcessor {
      * @param {boolean} isAnswering - 是否为答题中场景
      */
     _getQuestionType(container, isAnswering) {
+        return ToolClass.normalizeQuestionType(this._getRawQuestionType(container, isAnswering));
+    }
+
+    /**
+     * 提取题型原文（未规范化），用于日志与排查
+     */
+    _getRawQuestionType(container, isAnswering) {
         if (isAnswering) {
-            // 答题中：从typename获取
-            return container.getAttribute('typename') || '未知题型';
-        } else {
-            // 批阅后：从标题<span>提取（如"(单选题)"）
-            const typeElem = container.querySelector('.mark_name .colorShallow');
-            return typeElem ? typeElem.textContent.replace(/[()]/g, '').trim() : '未知题型';
+            // 答题中：从 typename 获取
+            return container.getAttribute('typename') || '';
         }
+        // 批阅后：从标题 <span> 提取，可能带分值，如“(单选题, 1分)”
+        const typeElem = container.querySelector('.mark_name .colorShallow');
+        return typeElem ? typeElem.textContent : '';
     }
 
     /**
@@ -1718,7 +1776,13 @@ class AdvancedWebTool {
     // 创建输入弹窗
     outputExamAnswerByMe() {
         // 1. 导出数据
-        ToolClass.print(this.processor.exportJson());
+        const json = this.processor.exportJson();
+        const data = this.processor.homeworkData || this.processor.examData || [];
+        if (data.length === 0) {
+            console.warn('[题目导出] 未识别到单选题/多选题/判断题，请确认页面类型与题型标签');
+            ToolClass.showTip('未识别到题目，请确认是已批阅作业且题型为单选/多选/判断');
+        }
+        ToolClass.print(json);
     }
     inputExamAnswerForJson() {
         // 2. 导入数据（替换为实际导出的JSON字符串）
