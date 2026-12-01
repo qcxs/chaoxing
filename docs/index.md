@@ -50,5 +50,5 @@ editLink: false
 
 ## 资料
 
-[https://www.123684.com/s/o1cqVv-a1hjH](https://www.123684.com/s/o1cqVv-a1hjH)
+[https://github.com/qcxs/chaoxing/releases/](https://github.com/qcxs/chaoxing/releases/)
 
