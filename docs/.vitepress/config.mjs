@@ -4,7 +4,7 @@ import { defineConfig } from 'vitepress'
 const SITE_URL = 'https://qcxs.github.io/chaoxing/'
 const REPO_URL = 'https://github.com/qcxs/chaoxing'
 const SITE_NAME = '超星学习通修改教程'
-const SITE_DESC = '超星学习通 6.7.2 ~ 7.0.6 修改教程：脱壳重打包、去除广告与更新、网页调试、App JS 注入，附可复现脚本与 AI 参考。'
+const SITE_DESC = '超星学习通 6.7.2 ~ 7.0.6 修改教程：脱壳重打包、去除广告与更新、网页调试、App JS 注入，附 UA / 签名 / SSO 原理、排错与 AI 参考。'
 
 export default defineConfig({
     title: SITE_NAME,
@@ -23,7 +23,9 @@ export default defineConfig({
             { text: '首页', link: '/' },
             { text: '备份与恢复', link: '/backup-restore' },
             { text: '修改教程', link: '/guide/unpack-repair' },
+            { text: '原理与协议', link: '/guide/user-agent' },
             { text: 'App JS', link: '/app-js-guide' },
+            { text: '排错', link: '/faq' },
             { text: '脚本', link: '/tools' },
         ],
 
@@ -55,7 +57,16 @@ export default defineConfig({
                             { text: '不挤别人下线（代价：私聊）', link: '/guide/prevent-kick-others' }
                         ]
                     },
-                    { text: '考试脱控', link: '/guide/exam-control' },
+                    {
+                        text: '考试链路',
+                        collapsed: false,
+                        items: [
+                            { text: '进考试：三道门与环境异常', link: '/guide/exam-enter' },
+                            { text: '「使用学习通输入法」提示', link: '/guide/exam-input-method' },
+                            { text: '解除「只能录入不能粘贴」', link: '/guide/exam-paste' },
+                            { text: '考试脱控（切屏 / 抓拍）', link: '/guide/exam-control' }
+                        ]
+                    },
                     { text: '一机多签', link: '/guide/multi-device-sign' },
                     { text: '去除开屏广告', link: '/guide/remove-splash-ad' },
                     { text: '去除更新', link: '/guide/remove-update' },
@@ -71,8 +82,24 @@ export default defineConfig({
                 ]
             },
             {
+                text: '原理与协议',
+                collapsed: false,
+                items: [
+                    { text: 'UA 生成规则', link: '/guide/user-agent' },
+                    { text: '签名链（paramToken / signToken）', link: '/guide/sign-chain' },
+                    { text: '桥协议与指令全集', link: '/guide/bridge-notifications' },
+                    { text: '加固与注入检测', link: '/guide/anti-injection' },
+                    { text: '版本差异对照', link: '/guide/version-matrix' },
+                    { text: 'AI 参考（协议 / 算法）', link: '/ai/protocol' }
+                ]
+            },
+            {
                 text: 'App JS 使用教程',
                 link: '/app-js-guide'
+            },
+            {
+                text: '排错 FAQ',
+                link: '/faq'
             },
             {
                 text: '脚本与工具',

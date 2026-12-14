@@ -1,3 +1,7 @@
+---
+description: 学习通考试脱控：CLIENT_* 指令的含义、JS 关闭切屏与抓拍的两条路、版本对照，以及各条指令的边界。
+---
+
 # 考试脱控
 
 ::: danger 警告
@@ -16,13 +20,16 @@
 | `CLIENT_FACE_COLLECTION` | 人脸采集 |
 | `CLIENT_EXAM_LIVE_CONTROL` | 考试直播 / 摄像头控制 |
 | `CLIENT_MONITOR_TOP_VIEW` | 悬浮窗检测 |
-| `CLIENT_LIMIT_KEYBOARD` | 限制输入法 |
+| `CLIENT_LIMIT_KEYBOARD` | 限制输入法（「使用学习通输入法」提示） |
+| `CLIENT_SCREEN_MONITOR_STATUS` | 屏幕录制状态 |
+
+指令全集与桥对象语义见 [桥协议与指令全集](/guide/bridge-notifications)。
 
 所以有两条路：**让网页主动关闭指令**（JS 方案），或**让 App 忽略指令**（改包方案）。
 
 ## 方案一：JS 直接关闭（不改包）
 
-在考试页执行下面的代码，等于把上面这些开关全部下发为 0：
+在考试页执行下面的代码，等于把这些开关全部下发为 0：
 
 ```js
 function closeMonitor(listenLifeCycle) {
@@ -43,12 +50,17 @@ function closeMonitor(listenLifeCycle) {
         jsBridge.postNotification('CLIENT_MONITOR_TOP_VIEW', {
             "enable": "0", "timeInternal": "30000"
         });
-        jsBridge.postNotification('CLIENT_LIMIT_KEYBOARD', { 'enable': 0 });
     } catch (e) { }
 }
 ```
 
 配合 [添加自定义 JS](/guide/inject-custom-js) 可以让它在考试页自动执行。
+
+::: tip 两类指令不一样
+上面这些是「发一次就生效」的开关型指令，`enable:0` 即可。
+**输入法与屏幕录制是「等回包」型**：页面发指令后 `bind` 等 native 回 `{result:1}`，
+光发 `enable:0` 不够，见 [学习通输入法提示](/guide/exam-input-method)。
+:::
 
 ::: tip 边界
 `enabled: 0` 只能让 App 的 `o()` 这一路上报停下；`onChanged` 那一路上报不受 `enabled` 控制，
@@ -102,10 +114,10 @@ function closeMonitor(listenLifeCycle) {
 
 ### 版本对照
 
-| 指令 | 6.7.4（classes8） | 7.0.6（classes11） |
+| 指令 | 6.7.4 | 7.0.6 |
 |---|---|---|
-| `CLIENT_SNAPSHOT` | `com.chaoxing.mobile.webapp.jsprotocal.common.f1` | `xsg` |
-| `CLIENT_WEB_LIFECYCLE` | `com.chaoxing.mobile.webapp.jsprotocal.web.z` | `rej` |
+| `CLIENT_SNAPSHOT` | `…jsprotocal.common.f1` | `xsg` |
+| `CLIENT_WEB_LIFECYCLE` | `…jsprotocal.web.z` | `rej` |
 
 类名每版都会被混淆，**不要记类名**，统一用字符串 `CLIENT_SNAPSHOT` / `CLIENT_WEB_LIFECYCLE` 搜桥类，
 确认类上有 `@JavascriptInterface(name = "...")` 注解，再清空它的 `execute`。
@@ -114,23 +126,5 @@ function closeMonitor(listenLifeCycle) {
 
 - 只影响 App 端的这几路指令；老师端看录像、平台侧行为分析等无法绕过；
 - 不要清空整个桥基类，其他业务（文件、支付、扫码等）也走 JSBridge；
-- 页面自身可能做前端校验（如失焦计数），JS 方案里把 `closeMonitor` 放在页面加载后尽早执行。
-
-::: details 旧做法（存档）
-搜索 `CLIENT_SNAPSHOT`，在当前结果中搜 `enable`，转 Java 确认是设置开关的方法，然后清空代码。
-
-![](/images/exam-control/Pasted%20image%2020251230152728.png)
-
-![](/images/exam-control/Pasted%20image%2020251230153105.png)
-
-![](/images/exam-control/Pasted%20image%2020251230153215.png)
-
-![](/images/exam-control/Pasted%20image%2020251230153307.png)
-
-`CLIENT_WEB_LIFECYCLE` 同理。
-
-![](/images/exam-control/Pasted%20image%2020251230153531.png)
-
-与上面的方案二等价：当年清空的是 `execute` 这一路，能关掉抓拍和 `o()` 上报，
-但 `onChanged` 的切屏事件不在其中。
-:::
+- 页面自身可能做前端校验（如失焦计数），JS 方案里把 `closeMonitor` 放在页面加载后尽早执行；
+- 清空 `execute` 会让「等回包」的指令永远收不到回包，输入法/录屏这类要按对上页面的 `trigger`。

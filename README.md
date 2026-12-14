@@ -5,6 +5,7 @@
 [![Docs](https://img.shields.io/badge/docs-qcxs.github.io%2Fchaoxing-3eaf7c)](https://qcxs.github.io/chaoxing/)
 
 > 修改超星学习通 6.7.2 ~ 7.0.6 版本的教程。涵盖脱壳重打包、备份与恢复、功能修改、JS 注入等流程；重打包部分已脚本化，可直接复现。
+> 另含 UA / 签名 / SSO 进考试链路的原理拆解与按现象排错的 FAQ。
 
 **官方地址**
 
@@ -21,7 +22,7 @@
 
 ## 目录
 
-- `docs/` — VitePress 文档站源码
+- `docs/` — VitePress 文档站源码（教程 / 原理 / 排错）
 - `tools/repack/` — 重打包脚本（Manifest 修补、打包、壳退出扫描）
 - `app.js` — 注入用 JS
 

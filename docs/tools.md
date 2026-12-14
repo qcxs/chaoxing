@@ -53,6 +53,17 @@ python tools/repack/scan_shell_exit.py repaired.apk
 
 完整步骤见 [脱壳修复](/guide/unpack-repair)，机器可读版见 [AI 参考](/ai/repack)。
 
+## 算法不需要脚本
+
+UA 与签名是纯计算，按 [UA 生成规则](/guide/user-agent)、[签名链](/guide/sign-chain) 里的公式，
+用任意语言在本机实现即可自检，不需要额外的服务或工具：
+
+- UA：`md5("(schild:" + salt + ")" + suffix)`，再把 salt 换成哈希；
+- `webRequestSign`：键排序 + `asString` 口径 + RSA-1024/SHA-256；
+- `signToken`：排序 `key+value`，末尾追加 `sc` 再做 MD5。
+
+验证方式只有一种：拿已知输入与已知输出逐字节比对。
+
 ## 给 AI / 自动化
 
 如果你在让 AI 处理这个项目，直接告诉它：
