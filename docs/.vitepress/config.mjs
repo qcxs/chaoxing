@@ -24,6 +24,7 @@ export default defineConfig({
             { text: '备份与恢复', link: '/backup-restore' },
             { text: '修改教程', link: '/guide/unpack-repair' },
             { text: '原理与协议', link: '/guide/user-agent' },
+            { text: '正向实践', link: '/forward' },
             { text: 'App JS', link: '/app-js-guide' },
             { text: '排错', link: '/faq' },
             { text: '脚本', link: '/tools' },
@@ -92,6 +93,10 @@ export default defineConfig({
                     { text: '版本差异对照', link: '/guide/version-matrix' },
                     { text: 'AI 参考（协议 / 算法）', link: '/ai/protocol' }
                 ]
+            },
+            {
+                text: '正向实践：自建客户端',
+                link: '/forward'
             },
             {
                 text: 'App JS 使用教程',

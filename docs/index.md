@@ -40,6 +40,7 @@ editLink: false
 | 想搞懂原理 | [UA 生成规则](/guide/user-agent) → [签名链](/guide/sign-chain) → [进考试：三道门](/guide/exam-enter) |
 | 卡住了 | [排错 FAQ](/faq) |
 | 让 AI 接手 | [AI 参考（重打包）](/ai/repack)、[AI 参考（协议）](/ai/protocol) |
+| 想走正向 | [自己写一个学习通客户端](/forward) |
 
 ## AI 辅助修改
 

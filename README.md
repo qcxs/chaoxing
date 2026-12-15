@@ -22,13 +22,17 @@
 
 ## 目录
 
-- `docs/` — VitePress 文档站源码（教程 / 原理 / 排错）
+- `docs/` — VitePress 文档站源码（教程 / 原理 / 排错 / 正向实践）
 - `tools/repack/` — 重打包脚本（Manifest 修补、打包、壳退出扫描）
 - `app.js` — 注入用 JS
 
 ## 使用教程
 
 请访问 [https://qcxs.github.io/chaoxing/](https://qcxs.github.io/chaoxing/) 阅读完整文档。
+
+## 正向实践
+
+除了修改官方 App，也可以从零自己写一个客户端：见 [正向实践：自己写一个学习通客户端](https://qcxs.github.io/chaoxing/forward)。
 
 ## 资料
 
