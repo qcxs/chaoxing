@@ -37,6 +37,7 @@ AI 时代重新试了一件事：**从零写一个客户端**。写代码的成�
 - 客户端项目：[qcxs/study_app](https://github.com/qcxs/study_app)；
 - 这里不展开客户端本身，只是提供一种可能：除了改官方 App，还可以从零自己写一个；
 - 与超星/学习通官方无关，为第三方非官方客户端。
+- 另一种不改包的路线：[StudyHooks：免重打包的 LSPosed 模块](/study-hooks)。
 
 ## 声明
 

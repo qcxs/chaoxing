@@ -24,7 +24,7 @@
 
 - `docs/` — VitePress 文档站源码（教程 / 原理 / 排错 / 正向实践）
 - `tools/repack/` — 重打包脚本（Manifest 修补、打包、壳退出扫描）
-- `app.js` — 注入用 JS
+- `app.js` — 早期页面注入脚本示例（豆包生成的练习产物，功能不稳定、不保证可用，建议自行维护）
 
 ## 使用教程
 
@@ -33,6 +33,10 @@
 ## 正向实践
 
 除了修改官方 App，也可以从零自己写一个客户端：见 [正向实践：自己写一个学习通客户端](https://qcxs.github.io/chaoxing/forward)。
+
+## Hooks 模块
+
+不想重打包、也不想自己写客户端，可以用 LSPosed 在运行时 hook 官方 App：见 [StudyHooks：免重打包的 LSPosed 模块](https://qcxs.github.io/chaoxing/study-hooks)，项目仓库 [qcxs/study_hooks](https://github.com/qcxs/study_hooks/)。
 
 ## 资料
 

@@ -1,12 +1,12 @@
 ---
 title: 超星学习通修改教程
-description: 超星学习通 6.7.2 ~ 7.0.6 修改教程：脱壳重打包、去除广告与更新、网页调试、App JS 注入，附 UA / 签名 / SSO 原理与排错。
+description: 超星学习通修改教程：脱壳重打包、免重打包 hooks（StudyHooks）、去除广告与更新、网页调试、App JS 注入，附 UA / 签名 / SSO 原理与排错。
 editLink: false
 ---
 
 # 超星学习通修改教程
 
-> 使用 MT 管理器修改超星学习通 6.7.2 ~ 7.0.6 版本的详细教程。涵盖脱壳重打包、功能修改、JS 注入，以及 UA、签名、进考试链路的原理拆解。
+> 超星学习通修改教程。涵盖脱壳重打包、免重打包 hooks（StudyHooks）、功能修改、JS 注入，以及 UA、签名、进考试链路的原理拆解。
 
 ::: tip 官方地址
 本教程的唯一官方仓库是 [qcxs/chaoxing](https://github.com/qcxs/chaoxing)，站点为 https://qcxs.github.io/chaoxing/ 。
@@ -41,6 +41,7 @@ editLink: false
 | 卡住了 | [排错 FAQ](/faq) |
 | 让 AI 接手 | [AI 参考（重打包）](/ai/repack)、[AI 参考（协议）](/ai/protocol) |
 | 想走正向 | [自己写一个学习通客户端](/forward) |
+| 不想重打包 | [StudyHooks：免重打包的 LSPosed 模块](/study-hooks) |
 
 ## AI 辅助修改
 

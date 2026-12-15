@@ -92,7 +92,7 @@ function closeMonitor(listenLifeCycle) {
 - `onChanged(...)`：**不读** `enabled`，直接发送 `status=20` 的生命周期事件。
 
 所以只清空 `execute` 只能停掉 `o()` 这一路，切屏上报仍会走 `onChanged`。
-要全部停掉，两个方法都清空（下面以 7.0.6 为例）：
+要全部停掉，两个方法都清空（方法名以实际反编译为准）：
 
 ```
 .method public execute(Ljava/lang/String;)V
@@ -111,6 +111,12 @@ function closeMonitor(listenLifeCycle) {
 ```
 
 （`onChanged` 的参数类名每版不同，按方法上的 `@Subscribe` 注解和 `status` 字符串确认即可。）
+
+::: tip 先确认所有推送路径
+部分协议不只由页面指令触发：系统事件或生命周期回调也可能直接向页面 `trigger` 同名协议（输入法状态、生命周期事件都是例子）。
+清空 `execute(String)` 之前，先看处理类里还有没有其它方法在发同名消息；否则切后台再回来、系统状态变化时仍会被触发。
+运行时 hook 如何同时覆盖入口与状态源头，见 [设计原理：自适应定位与注入](/study-hooks-design)。
+:::
 
 ### 版本对照
 

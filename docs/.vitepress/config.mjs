@@ -4,7 +4,7 @@ import { defineConfig } from 'vitepress'
 const SITE_URL = 'https://qcxs.github.io/chaoxing/'
 const REPO_URL = 'https://github.com/qcxs/chaoxing'
 const SITE_NAME = '超星学习通修改教程'
-const SITE_DESC = '超星学习通 6.7.2 ~ 7.0.6 修改教程：脱壳重打包、去除广告与更新、网页调试、App JS 注入，附 UA / 签名 / SSO 原理、排错与 AI 参考。'
+const SITE_DESC = '超星学习通修改教程：脱壳重打包、免重打包 hooks（StudyHooks）、去除广告与更新、网页调试、App JS 注入，附 UA / 签名 / SSO 原理、排错与 AI 参考。'
 
 export default defineConfig({
     title: SITE_NAME,
@@ -25,6 +25,7 @@ export default defineConfig({
             { text: '修改教程', link: '/guide/unpack-repair' },
             { text: '原理与协议', link: '/guide/user-agent' },
             { text: '正向实践', link: '/forward' },
+            { text: 'Hooks 模块', link: '/study-hooks' },
             { text: 'App JS', link: '/app-js-guide' },
             { text: '排错', link: '/faq' },
             { text: '脚本', link: '/tools' },
@@ -99,6 +100,15 @@ export default defineConfig({
                 link: '/forward'
             },
             {
+                text: '免重打包 Hook：StudyHooks',
+                collapsed: false,
+                items: [
+                    { text: '总览与使用', link: '/study-hooks' },
+                    { text: '设计原理：自适应与注入', link: '/study-hooks-design' },
+                    { text: '功能实现与边界', link: '/study-hooks-features' }
+                ]
+            },
+            {
                 text: 'App JS 使用教程',
                 link: '/app-js-guide'
             },
@@ -147,7 +157,7 @@ export default defineConfig({
         ['meta', { name: 'author', content: 'qcxs' }],
         ['meta', {
             name: 'keywords',
-            content: '学习通,超星学习通,学习通修改,学习通脱壳,学习通重打包,学习通去广告,APK修改,网页调试,app.js,逆向教程'
+            content: '学习通,超星学习通,学习通修改,学习通脱壳,学习通重打包,学习通去广告,APK修改,网页调试,app.js,逆向教程,LSPosed,hook,免重打包'
         }],
         ['meta', { property: 'og:site_name', content: SITE_NAME }],
         ['meta', { property: 'og:type', content: 'website' }],
