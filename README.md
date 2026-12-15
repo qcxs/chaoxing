@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/qcxs/chaoxing/blob/master/LICENSE)
 [![Docs](https://img.shields.io/badge/docs-qcxs.github.io%2Fchaoxing-3eaf7c)](https://qcxs.github.io/chaoxing/)
 
-> 修改超星学习通 6.7.2 ~ 7.0.6 版本的教程。涵盖脱壳重打包、备份与恢复、功能修改、JS 注入等流程；重打包部分已脚本化，可直接复现。
+> 超星学习通修改教程：涵盖脱壳重打包、免重打包 hooks（StudyHooks）、正向自建客户端（study_app），以及备份与恢复、功能修改、JS 注入等流程。
 > 另含 UA / 签名 / SSO 进考试链路的原理拆解与按现象排错的 FAQ。
 
 **官方地址**
@@ -18,7 +18,7 @@
 
 此仓库详细记录了修改超星 [学习通](https://app.chaoxing.com/) 的具体流程。在此之前，全网中只找到**可以拖动进度条**的 4.3.4 版本和少量相关教程，可见相关资源匮乏。
 
-当前验证到 7.0.6：脱壳需在设备上完成，之后的重打包与修复可用 `tools/repack/` 一键完成，详见 [脱壳修复](https://qcxs.github.io/chaoxing/guide/unpack-repair)。
+重打包教程验证到 7.0.6：脱壳需在设备上完成，之后的重打包与修复可用 `tools/repack/` 一键完成，详见 [脱壳修复](https://qcxs.github.io/chaoxing/guide/unpack-repair)。
 
 ## 目录
 
