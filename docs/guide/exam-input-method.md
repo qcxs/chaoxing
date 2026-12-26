@@ -98,7 +98,7 @@ jsBridge.trigger('CLIENT_SCREEN_MONITOR_STATUS', { result: 1, status: 1 });
 这会影响其它页面对真实能力（文件、扫码、定位等）的判断。
 :::
 
-### 方案二：运行时 hook（[StudyHooks](/study-hooks) 的做法）
+### 方案二：运行时 hook（[StudyHooks](https://qcxs.github.io/study_hooks/) 的做法）
 
 模块按协议名从协议表定位 `CLIENT_LIMIT_KEYBOARD` 的处理类，同时处理两条路径：
 
@@ -107,7 +107,7 @@ jsBridge.trigger('CLIENT_SCREEN_MONITOR_STATUS', { result: 1, status: 1 });
   这样原生在切回前台或事件触发时重新计算，推送出的也是通过值。
 
 回包通过页面自己的 `jsBridge.trigger` 送达，并在多个短延时后重试，处理桥刚建立、页面尚未绑定回调的情况。
-实现细节见 [功能实现与边界](/study-hooks-features) 与 [设计原理](/study-hooks-design)。
+实现细节见 [StudyHooks 文档站](https://qcxs.github.io/study_hooks/)。
 
 ### 方案三：改包
 

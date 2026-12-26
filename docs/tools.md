@@ -71,4 +71,4 @@ UA 与签名是纯计算，按 [UA 生成规则](/guide/user-agent)、[签名链
 > 脚本在 https://github.com/qcxs/chaoxing 的 `tools/repack/` 目录，文档站只包含教程。
 > 需要时请从该仓库获取 `repack.py`、`axml_patch.py`、`scan_shell_exit.py`。
 
-`docs/ai/repack.md` 里也记录了同样的入口，便于检索时定位到源码。
+`docs/ai/repack.md` 里也记录了同样的入口，便于检索时定位到源码。如何把 REA / MT MCP 接给 AI、以及可直接复制的提示词，见 [AI 环境搭建与提示词](/ai/setup)。

@@ -1,5 +1,5 @@
 ---
-description: 写在最后：这个学习通修改项目的起点、转向网页逆向的过程、收到的反馈，以及作者毕业前的告别与一路延伸出的三条路线（重打包、StudyHooks、study_app）。
+description: 写在最后：这个学习通修改项目的起点、转向网页逆向的过程、收到的反馈、AI 时代的重新整理，以及两条延伸路线 study_app 与 StudyHooks 的独立文档站。
 ---
 
 # 写在最后
@@ -25,11 +25,10 @@ description: 写在最后：这个学习通修改项目的起点、转向网页�
 [《一个简单的 web 调试逆向》](https://bbs.binmt.cc/thread-150946-1-1.html)
 和 [《adb 转发至电脑 + 手机独自调试》](https://bbs.binmt.cc/thread-160969-1-1.html)。
 
-再后来发现某处 Java 代码可以向 WebView 注入 JS——这就是 `app.js` 和
-[《App JS 使用教程》](/app-js-guide) 的起点。围绕网页还做过一些小东西：
+再后来发现某处 Java 代码可以向 WebView 注入 JS，试着做过早期的页面注入脚本和一些小工具：
 [复制文字、粘贴图片的油猴脚本](https://bbs.binmt.cc/thread-151654-1-1.html)、
 [伪造位置签到](https://bbs.binmt.cc/thread-157986-1-1.html)、
-[扫码登录](https://bbs.binmt.cc/thread-166951-1-1.html)。
+[扫码登录](https://bbs.binmt.cc/thread-166951-1-1.html)。这些早年的手工做法大多已经过时，不再作为主线教程维护。
 
 ## 为什么停在这里
 
@@ -52,25 +51,26 @@ description: 写在最后：这个学习通修改项目的起点、转向网页�
 
 谢谢这几位愿意把问题写清楚的人。
 
-## 这次更新
+## 这次更新：拥抱 AI
 
 AI 发展得很快，很多逆向步骤已经可以交给它完成。借助 AI，我把脱壳与修复整章重做了一遍：
 补上了过去「能用但不知道为什么」的原理，增加了可直接复现的脚本，也加了供 AI 检索的参考页。
-希望这次的整理，能让后来的人少走一点我当年走过的弯路。
+
+现在这个站进一步转向 **AI 优先**：推荐你先装好 [DSH（DeepSeek Harness）](https://www.deepseek.com/harness/)，
+再让 AI 自己接入 [REA](https://github.com/morluto/rea) 等 MCP（可选装社区插件 [dsh-purge](https://github.com/kingcharleslzy-ai/dsh-purge)），
+或者用手机上的 MT MCP。把[本站](/ai/setup)和你的需求一起交给 AI，让它直接分析、修改并验证。
+章节视频快进、多端登录、考试链路、去广告 / 去更新、自定义 JS 等修改教程仍在侧栏「修改教程」里按原阅读顺序保留，可以继续查阅或交给 AI 参考；这里的原理、事实表与排错经验继续作为 AI 的已有经验保留。
 
 ## 未来属于你们
 
 没有人永远大学生，但年年有大学生。今天我大四了，无论从哪个方面看，我都该「退休」了。
 
-只是没想到，「退休」前还把之前觉得只能靠别人的两件事自己做出来了：
+只是没想到，「退休」前还把之前觉得只能靠别人的两件事自己做出来了。它们现在都有了自己独立的文档站：
 
-- 之前「听说有人在做」的 APK hook 版，就是现在的 [StudyHooks](/study-hooks)：不重打包，用 LSPosed 在运行时接管官方 App（[qcxs/study_hooks](https://github.com/qcxs/study_hooks/)）；
-- 之前「说不定会出现」的第三方学习通客户端，就是现在的 [study_app：从零自建的客户端](/forward)（[qcxs/study_app](https://github.com/qcxs/study_app)）。
+- **LSPosed hooks：StudyHooks** —— 不重打包，在运行时接管官方 App。文档站：[qcxs.github.io/study_hooks](https://qcxs.github.io/study_hooks/)，仓库：[qcxs/study_hooks](https://github.com/qcxs/study_hooks/)；
+- **自写客户端：study_app** —— 用 Flutter 从零实现的学习通客户端。文档站：[qcxs.github.io/study_app](https://qcxs.github.io/study_app/)，仓库：[qcxs/study_app](https://github.com/qcxs/study_app)。
 
-加上原来的[脱壳重打包教程](/guide/unpack-repair)，想改学习通，现在至少有三条路可选——
-我当年「找资料困难」的问题，希望到这里能真正成为历史。
-
-这套主线教程大概、也许、应该不会再有系统性更新了；但三条路都留在这里，源码也都开着。
+这个仓库继续保留 AI 环境、脱壳修复与逆向原理；想直接改功能，交给 AI 读本站即可。
 以后有人接着改、接着写，比这个仓库一直更新更有意思。
 
 多说无益，未来属于你们。

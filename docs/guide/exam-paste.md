@@ -12,7 +12,7 @@ description: 解除考试页「只能录入不能粘贴」：定位 UEditor 的 
 > 注意：旧教程里提到的 `#allowPaste` 隐藏域只影响拦截的注册时机，并不是每个页面都有；
 > 不同页面可能已经不再输出这个元素，不能把它当作跨版本通用开关。
 >
-> 不想改包或 hook 原生时，也可以使用 [StudyHooks](/study-hooks-features) 的页面注入能力完成同样的解锁。
+> 不想改包或 hook 原生时，也可以使用 [StudyHooks](https://qcxs.github.io/study_hooks/) 的页面注入能力完成同样的解锁。
 
 ## 1. 现场结构
 
